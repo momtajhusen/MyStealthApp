@@ -1,0 +1,58 @@
+diff --git a/node_modules/expo-modules-core/android/src/main/java/expo/modules/adapters/react/services/UIManagerModuleWrapper.java b/node_modules/expo-modules-core/android/src/main/java/expo/modules/adapters/react/services/UIManagerModuleWrapper.java
+index 46a672a..39d4d82 100644
+--- a/node_modules/expo-modules-core/android/src/main/java/expo/modules/adapters/react/services/UIManagerModuleWrapper.java
++++ b/node_modules/expo-modules-core/android/src/main/java/expo/modules/adapters/react/services/UIManagerModuleWrapper.java
+@@ -2,11 +2,14 @@ package expo.modules.adapters.react.services;
+ 
+ import android.app.Activity;
+ import android.content.Intent;
++import android.view.View;
+ 
+ import com.facebook.react.bridge.ReactContext;
+ import com.facebook.react.common.annotations.FrameworkAPI;
+ import com.facebook.react.common.annotations.UnstableReactNativeAPI;
+ import com.facebook.react.turbomodule.core.CallInvokerHolderImpl;
++import com.facebook.react.uimanager.IllegalViewOperationException;
++import com.facebook.react.uimanager.UIManagerModule;
+ 
+ import java.lang.ref.WeakReference;
+ import java.util.ArrayList;
+@@ -68,6 +71,15 @@ public class UIManagerModuleWrapper implements
+     }
+   }
+ 
++  @Override
++  public View resolveView(int viewTag) throws IllegalViewOperationException {
++    UIManagerModule uiManager = getContext().getNativeModule(UIManagerModule.class);
++    if (uiManager == null) {
++      throw new IllegalViewOperationException("UIManagerModule is not available.");
++    }
++    return uiManager.resolveView(viewTag);
++  }
++
+   @Override
+   public void registerLifecycleEventListener(final LifecycleEventListener listener) {
+     final WeakReference<LifecycleEventListener> weakListener = new WeakReference<>(listener);
+diff --git a/node_modules/expo-modules-core/android/src/main/java/expo/modules/core/interfaces/services/UIManager.java b/node_modules/expo-modules-core/android/src/main/java/expo/modules/core/interfaces/services/UIManager.java
+index 8ec9727..97cd140 100644
+--- a/node_modules/expo-modules-core/android/src/main/java/expo/modules/core/interfaces/services/UIManager.java
++++ b/node_modules/expo-modules-core/android/src/main/java/expo/modules/core/interfaces/services/UIManager.java
+@@ -1,5 +1,9 @@
+ package expo.modules.core.interfaces.services;
+ 
++import android.view.View;
++
++import com.facebook.react.uimanager.IllegalViewOperationException;
++
+ import expo.modules.core.interfaces.ActivityEventListener;
+ import expo.modules.core.interfaces.LifecycleEventListener;
+ 
+@@ -8,6 +12,8 @@ public interface UIManager {
+ 
+   void runOnClientCodeQueueThread(Runnable runnable);
+ 
++  View resolveView(int viewTag) throws IllegalViewOperationException;
++
+   void registerLifecycleEventListener(LifecycleEventListener listener);
+ 
+   void unregisterLifecycleEventListener(LifecycleEventListener listener);

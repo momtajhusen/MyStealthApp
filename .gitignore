@@ -3,6 +3,13 @@
 # dependencies
 node_modules/
 
+# local dev / editor
+.gradle-local/
+.vscode/
+
+# local raw assets folder (already copied to assets/)
+sound/
+
 # Expo
 .expo/
 dist/
@@ -35,7 +42,3 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
-
-# generated native folders
-/ios
-/android

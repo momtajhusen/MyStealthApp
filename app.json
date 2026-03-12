@@ -1,29 +1,30 @@
 {
   "expo": {
-    "name": "MyStealthApp",
-    "slug": "MyStealthApp",
+    "name": "Calculator",
+    "slug": "gup-shup",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/logo.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+        "backgroundColor": "#000000",
+        "foregroundImage": "./assets/logo.png",
+        "monochromeImage": "./assets/logo.png"
+      },
+      "package": "com.mumtaz666raza2.MyStealthApp"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/logo.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "4bff019c-2aa4-41d8-9db2-e164d5b63451"
+      }
+    },
+    "owner": "codersalpha1"
   }
 }
